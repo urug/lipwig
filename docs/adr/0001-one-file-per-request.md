@@ -11,4 +11,4 @@ lipwig needs an on-disk format for requests before anything else can be built on
 - **Database with export** (app state is the source of truth): fastest queries and simplest consistency, but git becomes an export target rather than the source of truth, which defeats the terminal-native workflow.
 
 ## Consequences
-Postman/Insomnia import and export become translation layers rather than near-identity mappings. Revisit if lipwig ever needs transactional multi-request edits that a filesystem can't provide.
+Postman/Insomnia import and export become translation layers rather than near-identity mappings. Request order lives in the one collection-level file, so concurrent adds or reorders on separate branches still conflict there; this design moves that hotspot to one small file rather than removing it. Revisit if lipwig ever needs transactional multi-request edits that a filesystem can't provide.
